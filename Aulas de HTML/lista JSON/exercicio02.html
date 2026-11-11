@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2</title>
+</head>
+<body>
+    nome do funcionario:
+    <input type="text" id="ipt_nome">
+    <br>
+    cargo: 
+    <input type="text" id="ipt_cargo">
+    <br>
+    salario: 
+    <input type="number" id="ipt_salario">
+    <br>
+    <button onclick="cadastrar()">Cadastrar</button>
+    <div id="div_result"></div>
+</body>
+</html>
+<script>
+    function cadastrar(){
+        let nome = ipt_nome.value;
+        let nomeMaiusculo = nome.toUpperCase();
+
+        let funcionario = {
+            nomeMaiusculo,
+            cargo: ipt_cargo.value,
+            salario: ipt_salario.value
+        }
+
+        funcionario.bonus = funcionario.salario * 0.1
+
+        div_result.innerHTML=`
+        Nome do funcionário: ${funcionario.nomeMaiusculo}<br>
+        cargo: ${funcionario.cargo}<br>
+        salário: R$${funcionario.salario}<br>
+        Bonûs: R$${funcionario.bonus}
+        `
+    }
+</script>
+
+<!-- Crie um programa o qual:
+
+a) O usuário informe:
+
+nome do funcionário;
+cargo;
+salário;
+b) Ao clicar em "Cadastrar Funcionário", crie um objeto JSON chamado funcionario;
+
+c) Após criar o objeto:
+
+transforme o nome em letras maiúsculas;
+crie um novo atributo chamado bonus;
+o bônus será 10% do salário;
+d) Exiba:
+
+Funcionário: MARCOS
+Cargo: Desenvolvedor
+Salário: R$3000
+Bônus: R$300 -->

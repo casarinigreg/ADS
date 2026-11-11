@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3</title>
+</head>
+<body>
+    nome do produto:
+    <input type="text" id="ipt_nome">
+    <br>
+    quantidade do produto:
+    <input type="number" id="ipt_quantidade">
+    <br>
+    preço: 
+    <input type="number" id="ipt_preco">
+    <br>
+    <button onclick="cadastrar()">Cadastrar produto</button>
+    <div id="div_result"></div>
+</body>
+</html>
+<script>
+    function cadastrar(){
+        let produto = {
+            nome: ipt_nome.value,
+            quantidade: 10,
+            preco: Number(ipt_preco.value)
+        }
+
+        let valorTotal = produto.quantidade * produto.preco
+
+        produto.quantidade += Number(ipt_quantidade.value);
+
+        div_result.innerHTML=`
+        Produto: ${produto.nome}<br>
+        Quantidade Atualizada: ${produto.quantidade}<br>
+        Preço unitário: R$${produto.preco}<br>
+        Valor total: R$${valorTotal}
+        `
+    }
+</script>
+
+<!-- Crie um programa o qual:
+
+a) O usuário informe:
+
+nome do produto;
+quantidade em estoque;
+preço;
+b) Ao clicar em "Cadastrar Produto", crie um objeto JSON chamado produto;
+
+c) Depois do cadastro:
+
+aumente a quantidade em estoque em 10 unidades;
+crie um atributo chamado valorTotal;
+o valor total será quantidade × preço;
+d) Exiba:
+
+Produto: Teclado
+Quantidade Atualizada: 15
+Preço Unitário: R$100
+Valor Total: R$1500 -->
