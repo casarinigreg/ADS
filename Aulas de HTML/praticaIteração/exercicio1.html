@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    seus filmes favoritos
+    <input type="text" id="ipt_filmes">
+    <br>
+    <button onclick="cadastrar()">cadastrar</button>
+    <div id="div_result"></div>
+</body>
+</html>
+<script>
+    let listaFilme = [];
+    function cadastrar(){
+        let filme = ipt_filmes.value;
+        listaFilme.push(filme)
+
+        div_result.innerHTML=``
+        for(let i = 0; i < listaFilme.length; i++) {
+            div_result.innerHTML+=`Filme: ${listaFilme[i]}<br>`
+        }
+    }
+</script>
+
+Crie um programa o qual:
+
+a) O usuário informa os nomes dos filmes que mais gosta e clica em "Cadastrar"; 
+b) Na medida em que vai cadastrando, os filmes vão aparecendo um abaixo do outro, abaixo do botão. 
+
+ 

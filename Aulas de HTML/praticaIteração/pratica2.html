@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professora Alice - Parte 1</title>
+</head>
+
+<body>
+    Nota (entre 1 e 10)
+    <input type="text" id="ipt_nota">
+    <br>
+    Sequência
+    <input type="text" id="ipt_sequencia">
+    <br>
+    <button onclick="registrar()">Registrar</button>
+    <button onclick="listar()">Listar</button>
+    <button onclick="encerrar()">Encerrar</button>
+    <div id="div_result"></div>
+</body>
+
+</html>
+<script>
+    let listaNotas = [];
+
+    function registrar() {
+        let nota = Number(ipt_nota.value);
+
+        if (nota == "" || nota < 1 || nota > 10) {
+            alert('Insira uma nota entre 1 e 10')
+        } else {
+            listaNotas.push(nota);
+            div_result.innerHTML = `Nota ${nota} registrada!`
+        }
+    }
+
+    function listar() {
+        let sequencia = Number(ipt_sequencia.value);
+
+        if (sequencia < 1 || sequencia > listaNotas.length || sequencia == "") {
+            alert('Insira uma sequência válida')
+        } else {
+            div_result.innerHTML = ``;
+
+            for (let i = sequencia - 1; i < listaNotas.length; i++) {
+                let mensagem = "";
+
+                if (listaNotas[i] < 6) {
+                    mensagem = "nota menor que 6";
+                } else if (listaNotas[i] > 8) {
+                    mensagem = "nota maior que 8";
+                } else {
+                    mensagem = "nota entre 6 e 8";
+                }
+
+                div_result.innerHTML += `${i + 1}ª nota é ${listaNotas[i]} sendo que essa nota é ${mensagem}<br>`
+            }
+        }
+    }
+
+    function encerrar() {
+        let somaNotas = 0;
+        let maiorNota = 0;
+        let maiorQue8 = 0;
+        let entre6e8 = 0;
+        let menorQue6 = 0;
+
+        for (let i = 0; i < listaNotas.length; i++) {
+            somaNotas += listaNotas[i];
+
+            if (listaNotas[i] > maiorNota) {
+                maiorNota = listaNotas[i];
+            }
+
+            if (listaNotas[i] < 6) {
+                menorQue6++;
+            } else if (listaNotas[i] > 8) {
+                maiorQue8++;
+            } else {
+                entre6e8++;
+            }
+        }
+
+        let media = 0;
+
+        if (listaNotas.length > 0) {
+            media = somaNotas / listaNotas.length;
+        }
+
+        div_result.innerHTML = `
+        Total de notas registradas = ${listaNotas.length}<br>
+        Total de notas maior que 8 = ${maiorQue8}<br>
+        Total de notas entre 6 e 8 = ${entre6e8}<br>
+        Total de notas menor que 6 = ${menorQue6}<br>
+        Média das notas registradas = ${media.toFixed(2)}<br>
+        Maior nota registrada = ${maiorNota}
+        `
+    }
+</script>
+
+Professora Alice – parte 1
+
+ 
+
+A professora Alice precisa que você crie um programa para auxiliá-la a analisar as notas de seus alunos
+
+1.      Tenha um campo de nota (entre 1 e 10) e um botão Registrar que quando clicado irá validar a nota e registrá-la se não houver erro.
+
+2.       Tenha um campo de sequência e um botão Listar que quando clicado irá listar totas as notas a partir da sequência informada da seguinte forma:
+
+xxª nota é YY sendo que essa nota é zzzz
+
+onde xx é a sequência de registro da nota
+
+                YY é a nota cadastrada
+
+                zzzz é uma das três mensagens: “nota menor que 6” ou “nota maior que 8” ou “nota entre 6 e 8”
+
+3.      Tenha um botão Encerrar que quando clicado irá apagar o que tem na tela e irá listar:
+
+Total de notas registradas = xxx
+
+Total de notas maior que 8 = xxx
+
+Total de notas entre 6 e 8 = xxx
+
+Total de notas menor que 6 = xxx
+
+Média das notas registradas = xx,x
+
+Maior nota registrada = xx

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <h1>Registrar arma</h1>
+        nome da arma
+        <input type="text" id="ipt_nomeArma">
+        <br>
+        tipo da Arma(Corte, Blindagem, Projéteis e Cerco)
+        <input type="text" id="ipt_tipo">
+        <br>
+        Quantidade de pontos necessários
+        <input type="number" id="ipt_pontos">
+        <br>
+        <button onclick="registrar()">Registrar arma</button>
+        <button onclick="mudar()">Mudar pontos</button>
+        <br>
+        <h1>Pesquisas</h1>
+        Quantidade de armas do tipo: 
+        <input type="text" id="ipt_listarTipo"><br>
+        <button onclick="pontuar()">Pesquisar</button>
+        <br>
+        Insira o tipo da pesquisa: 
+        <input type="text" id="ipt_pesquisaTipo">
+        <br>
+        <button onclick="listarPorTipo()">Listar por Tipo</button>
+        <button onclick="listar()">Mostrar inventário</button>
+
+    <div id="div_result"></div>
+</body>
+</html>
+<script>
+    let listaArmas = [];
+    let listaTipos = [];
+    let listaPontos = [];
+    function registrar() {
+        let arma = ipt_nomeArma.value;
+
+        let tipo = ipt_tipo.value;
+
+        let pontos = Number(ipt_pontos.value);
+
+        let acrescimo = "";
+
+        if((tipo == "Corte" || tipo == "Blindagem" || tipo == "Projéteis" || tipo == "cerco") && !listaArmas.includes(arma) && pontos !== "" && pontos > 0){
+            if(tipo == "Corte") {
+                listaPontos.push(pontos + 1)
+                acrescimo = "+1"
+            } else if(tipo == "Blindagem") {
+                listaPontos.push(pontos + 2)
+                acrescimo = "+2"
+
+            } else if(tipo == "Projéteis") {
+                listaPontos.push(pontos + 3)
+                acrescimo = "+3"
+
+            } else if(tipo == "Cerco") {
+                listaPontos.push(pontos + 4)
+                acrescimo = "+4"
+
+            }
+            listaArmas.push(arma);
+            listaTipos.push(tipo);
+            listaPontos.push(pontos);
+
+            div_result.innerHTML=`${arma} registrada!<br>
+             Tipo: ${tipo}( acrescimo de ${acrescimo}) <br>
+             Pontos: ${pontos}`
+        } else {
+            alert('Insira valores válidos!(tipo correto, pontos > 0 e sem armas repetidas)')
+        }
+    }
+
+    let armaAtual = "";
+    let pontosArmaAtual = ""
+
+    function mudar(){
+        let mudança = prompt('Arma á ser alterada')
+        let novosPontos = prompt('Insira a nova quantidade de pontos')
+        let novaArma = ""
+
+        for(let i = 0; i < listaArmas.length; i++) {
+            if(mudança == listaArmas[i]) {
+                armaAtual = listaArmas[i];
+                listaPontos[i] = novosPontos
+                pontosArmaAtual = listaPontos[i]
+
+                div_result.innerHTML=`Arma atual: ${armaAtual}<br>
+                Nova quantidade de pontos: ${pontosArmaAtual}`
+
+            }
+        }
+
+        console.log(listaPontos)
+    }
+
+    function pontuar() {
+        let pesquisa = ipt_listarTipo.value;
+
+        let qtdTipo = 0;
+
+        let somaPontos = 0;
+        
+        for(let i = 0; i < listaTipos.length; i++) {
+            if(pesquisa == listaTipos[i]) {
+            somaPontos += listaPontos[i]
+            qtdTipo++
+            }
+        }
+
+        div_result.innerHTML=`Você tem ${qtdTipo} armas do tipo ${pesquisa}, somando ${somaPontos} no total`
+    }
+
+    function listar() {
+
+        div_result.innerHTML=``
+        for(let i = listaArmas.length - 1; i >= 0; i--) {
+            div_result.innerHTML+=`${i + 1}º Arma : ${listaArmas[i]}<br>
+                        Pontos: ${listaPontos[i]}<br><br>`
+        }
+    }
+
+    function listarPorTipo() {
+        let pesquisaTipo = ipt_pesquisaTipo.value;
+
+        let listaPesquisa = [];
+
+        let maisPontos = listaPontos[0];
+
+        let menosPontos = listaPontos[0];
+
+        for(let i = 0; i < listaTipos.length; i++) {
+            if(pesquisaTipo == listaTipos[i]) {
+                listaPesquisa.push(listaArmas[i])
+
+                pontuacaoAtual = listaPontos[i];
+
+            if (pontuacaoAtual > maisPontos) {
+                maisPontos = listaPontos[i];
+                }
+
+            if(pontuacaoAtual < menosPontos) {
+                menosPontos = listaPontos[i];
+
+            }
+
+                div_result.innerHTML=`
+                As armas ${listaPesquisa} são do tipo ${pesquisaTipo}<br><br>
+
+                maior quantidade de pontos necessários: ${maisPontos} Pontos <br>
+
+                menor quantidade de pontos necessário: ${menosPontos} Pontos <br>
+
+                quantidade de armas: ${listaPesquisa.length} armas
+                    `
+
+            }
+        }
+    }
+</script>
+<!-- 
+A Idade Média foi marcada por povos militaristas e expansões territoriais. Os mais temidos e influentes incluem os Vikings (nórdicos exímios na navegação), os Mongóis (cavaleiros nômades do Leste), os Francos (formadores do embrião da cavalaria medieval) e os Celtas (guerreiros tribais da Europa. Ocidental).
+
+Você participa da equipe que está desenvolvendo um novo jogo de lutas, OS CELTAS, e você está responsável pela transação de gestão de armas do jogador.
+
+Parte 1 – REGISTRAR ARMAMENTO
+
+Cada arma será registrada em inputs, com:
+
+Nome da arma
+Tipo da arma (Corte, Blindagem, Projéteis e Cerco)
+Quantidade de Pontos Necessários.
+    Não pode haver mais de uma arma com o mesmo nome.
+
+    O "Tipo da Arma" tem que um dos quatro tipos citados acima.
+
+    A "Quantidade de Pontos Necessários" não pode ser menor que 0.
+
+
+Parte 2 – ALTERAÇÃO DE ARMA POR NOME
+
+Receber o "Nome da Arma" em uma input e ao clicar no botão, receber via prompt, a nova Quantidade de Pontos daquela arma.
+
+
+Parte 3 – ALTERAÇÃO DA ARMA POR TIPO DA ARMA
+
+Receber o "Tipo da Arma" em uma input e ao clicar no botão, receber via prompt, o percentual de acréscimo da Quantidade de Pontos de todas as armas daquele tipo.
+
+
+Parte 4 – LISTAR TODAS AS ARMAS
+
+Listar todas as armas e seus tipos registrados, uma abaixo da outra, na ordem inversa à qual foram cadastradas. 
+
+
+Parte 5 – LISTAR ARMAS POR TIPO DE ARMA
+
+Receber o Tipo da Arma em uma input e ao clicar no botão, listar todas as Armas desse mesmo tipo. Ao final, deve informar (sempre em relação as armas do Tipo informado): 
+
+A maior quantidade de pontos necessários
+A menor quantidade de pontos necessário
+A quantidade de armas cadastradas (nesse tipo).
+ 
+
+OBS1: Faça um programa que seja amigável ao usuário.
+
+OBS2: Use mensagens explicativas e indiviuais (Não mensagens coletivas, como: "Entradas Inválidas". Não é uma boa mensagem, pois não identifica o que está invalido)
+
+OBS3: Proibido o uso de JSON. Deve usar mais de um vetor, associando as informações pelo mesmo índice do registro. -->

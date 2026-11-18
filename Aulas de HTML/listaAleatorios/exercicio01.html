@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Nome do aluno
+    <input type="text" id="input_nome" placeholder="Nome do aluno">
+    <button onclick="registrar()">Registrar</button>
+    <button onclick="listar()">Listar alunos</button>
+    <div id="div_result"></div>
+</body>
+</html>
+<script>
+    let listaAluno = [];
+
+    function registrar(){
+        listaAluno.push(aluno = {
+            nome: input_nome.value,
+            n1: Math.floor(Math.random() * 11),
+            n2: Math.floor(Math.random() * 11),
+            n3: Math.floor(Math.random() * 11),
+        }) 
+    }
+
+    function listar(){
+
+
+        div_result.innerHTML=``        
+        for(let i = 0; i < listaAluno.length; i++){
+            div_result.innerHTML+=`
+            Aluno ${i + 1}: ${listaAluno[i].nome}<br>
+            Notas: ${listaAluno[i].n1}, ${listaAluno[i].n2} e ${listaAluno[i].n3} <br>
+            Média: ${((listaAluno[i].n1 + listaAluno[i].n2 + listaAluno[i].n3) / 3).toFixed(2)}
+            
+            <br><br>
+            `
+        }
+    }
+</script>
+<!-- 
+a) Tenha um campo "Nome do aluno";
+
+b) Tenha um botão "Registrar". Ao clicar nele, é gerado um JSON com o nome do aluno e 3 notas aleatórias de 0 a 10, que é adicionado a uma lista. Não deve ser possível registrar um nome vazio nem um aluno já registrado; nesses casos, exiba a mensagem "Informe o nome do aluno" ou "Aluno já registrado";
+
+c) Tenha um select "Mostrar" com as opções Todos, Aprovados e Reprovados, e um botão "Listar alunos". Ao clicar nele, deve aparecer somente os alunos da opção escolhida, com notas, média e situação, além da média geral da turma (sempre considerando todos os alunos), como no exemplo a seguir (opção Todos):
+
+Aluno 1: Mariana
+Notas: 8, 6, 9
+Média: 7.67
+Situação: APROVADO
+
+Aluno 2: Lucas
+Notas: 4, 7, 5
+Média: 5.33
+Situação: REPROVADO
+
+Média geral da turma: 6.50
+O aluno está aprovado quando a média é maior ou igual a 7. -->

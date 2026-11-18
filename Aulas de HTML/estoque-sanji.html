@@ -1,0 +1,174 @@
+<html>
+<head>
+    <title>Estoque do Sanji</title>
+</head>
+<body>
+
+    <h1>Estoque do Sanji</h1>
+
+    <h2>Parte 1 - Cadastro</h2>
+    Cadastrar Estoque de Comidas: <input type="text" id="ipt_comida">
+    <button onclick="cadastrar()">Cadastrar</button>
+    <button onclick="verificarQuantidade()">Verificar Quantidade</button>
+
+    <h2>Parte 2 - Pesquisa e Estoque</h2>
+    Pesquisar comida: <input type="text" id="ipt_pesquisa">
+    <button onclick="pesquisar()">Pesquisar</button>
+    <br><br>
+    <button onclick="exibirEstoque()">Exibir Estoque</button>
+
+    <h2>Parte 3 - Alterar e Remover</h2>
+    Nome atual: <input type="text" id="ipt_nome_atual">
+    Novo nome: <input type="text" id="ipt_nome_novo">
+    <button onclick="alterarNome()">Alterar Nome</button>
+    <br><br>
+    Comida a remover: <input type="text" id="ipt_remover">
+    <button onclick="removerComida()">Remover Comida</button>
+
+    <br><br>
+    <div id="div_result"></div>
+
+</body>
+</html>
+<script>
+    let estoque = [];
+
+    function cadastrar() {
+        let comida = ipt_comida.value;
+
+        if (comida == "") {
+            alert("Digite o nome de uma comida para cadastrar!");
+        } else {
+            estoque.push(comida);
+            ipt_comida.value = "";
+            div_result.innerHTML = "";
+        }
+    }
+
+    function verificarQuantidade() {
+        let quantidade = estoque.length;
+
+        if (quantidade < 3) {
+            div_result.innerHTML = "Desse jeito, o Luffy devora até o navio";
+        } else if (quantidade <= 7) {
+            div_result.innerHTML = "O comilão do Luffy não vai deixar sobrar nenhuma comida";
+        } else if (quantidade <= 10) {
+            div_result.innerHTML = "Assim, talvez sobre um pouco para a tripulação";
+        } else {
+            div_result.innerHTML = "Desse jeito vai ter comida para todo mundo e ainda consigo guardar um pouco para a senhorita Nami!";
+        }
+    }
+
+    function pesquisar() {
+        let comida = ipt_pesquisa.value;
+        let contador = 0;
+
+        if (comida == "") {
+            alert("Digite o nome de uma comida para pesquisar!");
+            return;
+        }
+
+        for (let i = 0; i < estoque.length; i++) {
+            if (estoque[i] == comida) {
+                contador++;
+            }
+        }
+
+        if (contador > 0) {
+            div_result.innerHTML = `Temos a comida ${comida} e há ${contador} unidade(s) dela`;
+        } else {
+            div_result.innerHTML = `Alguém vai ter que comprar ${comida}, tá fazendo falta...`;
+        }
+    }
+
+    function exibirEstoque() {
+        let nomes = [];
+        let quantidades = [];
+
+        for (let i = 0; i < estoque.length; i++) {
+            let posicao = -1;
+
+            for (let j = 0; j < nomes.length; j++) {
+                if (nomes[j] == estoque[i]) {
+                    posicao = j;
+                }
+            }
+
+            if (posicao == -1) {
+                nomes.push(estoque[i]);
+                quantidades.push(1);
+            } else {
+                quantidades[posicao]++;
+            }
+        }
+
+        let resultado = "";
+
+        for (let i = 0; i < nomes.length; i++) {
+            let palavra = "unidades";
+
+            if (quantidades[i] == 1) {
+                palavra = "unidade";
+            }
+
+            resultado += `- ${nomes[i]} (${quantidades[i]} ${palavra})<br>`;
+        }
+
+        if (resultado == "") {
+            resultado = "O estoque está vazio";
+        }
+
+        div_result.innerHTML = resultado;
+    }
+
+    function alterarNome() {
+        let atual = ipt_nome_atual.value;
+        let novo = ipt_nome_novo.value;
+        let encontrou = false;
+
+        if (atual == "" || novo == "") {
+            alert("Preencha o nome atual e o novo nome!");
+            return;
+        }
+
+        for (let i = 0; i < estoque.length; i++) {
+            if (estoque[i] == atual) {
+                estoque[i] = novo;
+                encontrou = true;
+            }
+        }
+
+        if (encontrou) {
+            div_result.innerHTML = `A comida '${atual}' foi alterada para '${novo}'`;
+        } else {
+            div_result.innerHTML = `A comida '${atual}' não foi encontrada no estoque.`;
+        }
+    }
+
+    function removerComida() {
+        let comida = ipt_remover.value;
+        let novoEstoque = [];
+        let encontrou = false;
+
+        if (comida == "") {
+            alert("Digite o nome da comida que deseja remover!");
+            return;
+        }
+
+        for (let i = 0; i < estoque.length; i++) {
+            if (estoque[i] == comida) {
+                encontrou = true;
+            } else {
+                novoEstoque.push(estoque[i]);
+            }
+        }
+
+        estoque = novoEstoque;
+
+        if (encontrou) {
+            div_result.innerHTML = `A comida '${comida}' foi removida do estoque.`;
+        } else {
+            div_result.innerHTML = `A comida '${comida}' não está no estoque.`;
+        }
+    }
+</script>
