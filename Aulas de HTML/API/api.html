@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API</title>
+    
 </head>
 <body>
     CEP:
@@ -18,7 +19,9 @@
     cidade:
     <input type="text" id="ipt_cidade"><br>
 
-    <button onclick="buscar()">Buscar endereço</button>
+    <button onclick="buscar(ipt_cep.value)">Buscar endereço</button>
     <div id="div_result"></div>
+
+    <script src="api.js"></script>
 </body>
 </html>
